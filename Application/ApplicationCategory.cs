@@ -1,12 +1,9 @@
-﻿using System.Threading.Tasks;
-using ControleGastos.Data;
-using ControleGastos.Interfaces.Applications;
+﻿using ControleGastos.Interfaces.Applications;
 using ControleGastos.Interfaces.Repositorys;
 using ControleGastos.Models;
 using ControleGastos.Objects.DTO.Category;
+using ControleGastos.Objects.DTO.Finality;
 using ControleGastos.Objects.Enum;
-using ControleGastos.Repository;
-using Microsoft.EntityFrameworkCore;
 
 namespace ControleGastos.Application
 {
@@ -67,6 +64,16 @@ namespace ControleGastos.Application
                 Description = x.Description,
                 Finality = x.Finality
             })];
+        }
+
+        public async Task<List<FinalityGetDTO>> GetFinalities()
+        {
+            return await Task.FromResult(new List<FinalityGetDTO>
+            {
+                new() { Finality = EnumFinality.Revenue, Description = EnumFinality.Revenue.GetDescription() },
+                new() { Finality = EnumFinality.Expense, Description = EnumFinality.Expense.GetDescription() },
+                new() { Finality = EnumFinality.Both, Description = EnumFinality.Both.GetDescription() }
+            });
         }
     }
 }

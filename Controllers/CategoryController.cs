@@ -1,5 +1,7 @@
-﻿using ControleGastos.Interfaces.Applications;
+﻿using ControleGastos.Application;
+using ControleGastos.Interfaces.Applications;
 using ControleGastos.Objects.DTO.Category;
+using ControleGastos.Objects.DTO.Finality;
 using ControleGastos.Objects.Enum;
 using Microsoft.AspNetCore.Mvc;
 
@@ -67,13 +69,27 @@ namespace ControleGastos.Controllers
             }
         }
 
-        [HttpGet("{finality:EnumFinality}")]
+        [HttpGet("by-finality/{finality}")]
         public async Task<ActionResult<List<CategoryGetDTO>>> GetByType(EnumFinality finality)
         {
             try
             {
                 var categorys = await _applicationCategory.GetCategorysByFinality(finality);
                 return Ok(categorys);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        [HttpGet("finalities")]
+        public async Task<ActionResult<List<FinalityGetDTO>>> GetFinalitiesForTransaction()
+        {
+            try
+            {
+                var finalities = await _applicationCategory.GetFinalities();
+                return Ok(finalities);
             }
             catch (Exception ex)
             {

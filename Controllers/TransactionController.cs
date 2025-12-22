@@ -1,4 +1,5 @@
 ﻿using ControleGastos.Interfaces.Applications;
+using ControleGastos.Objects.DTO.Finality;
 using ControleGastos.Objects.DTO.Transaction;
 using Microsoft.AspNetCore.Mvc;
 
@@ -15,8 +16,8 @@ namespace ControleGastos.Controllers
         {
             try
             {
-                var Transactions = await _applicationTransaction.GetAllTransactions();
-                return Ok(Transactions);
+                var transactions = await _applicationTransaction.GetAllTransactions();
+                return Ok(transactions);
             }
             catch (Exception ex)
             {
@@ -31,6 +32,20 @@ namespace ControleGastos.Controllers
             {
                 await _applicationTransaction.AddTransactionAsync(Transaction);
                 return Created();
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        [HttpGet("finalities")]
+        public async Task<ActionResult<List<FinalityGetDTO>>> GetFinalitiesForTransaction()
+        {
+            try
+            {
+                var finalities = await _applicationTransaction.GetFinalitiesForTransaction();
+                return Ok(finalities);
             }
             catch (Exception ex)
             {

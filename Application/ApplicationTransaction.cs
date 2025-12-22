@@ -32,15 +32,15 @@ namespace ControleGastos.Application
             if (string.IsNullOrEmpty(transaction.Description)) throw new Exception("Descrição obrigatória");
             if (transaction.Value <= 0) throw new Exception("Valor da transação inválido");
             var category = await _repositoryCategory.GetById(transaction.CategoryId) ?? throw new Exception("Categoria não encontrada");
-            if (category.Finality != EnumFinality.Both && category.Finality != transaction.Finalidade) throw new Exception("Categoria selecionada inválida para a operação");
+            if (category.Finality != EnumFinality.Both && category.Finality != transaction.Finality) throw new Exception("Categoria selecionada inválida para a operação");
             var person = await _repositoryPerson.GetById(transaction.PersonId) ?? throw new Exception("Pessoa não encontrada");
-            if (!PersonIsAdult(person.DateBirth) && transaction.Finalidade == EnumFinality.Revenue) throw new Exception("Essa pessoa não pode ter lançamento de receita");
+            if (!PersonIsAdult(person.DateBirth) && transaction.Finality == EnumFinality.Revenue) throw new Exception("Essa pessoa não pode ter lançamento de receita");
 
             await _repositoryTransaction.AddTransaction(new Transaction
             {
                 Description = transaction.Description,
                 Value = transaction.Value,
-                Finality = transaction.Finalidade,
+                Finality = transaction.Finality,
                 CategoryId = transaction.CategoryId,
                 PersonId = transaction.PersonId,
                 ReleaseDate = DateTime.Now

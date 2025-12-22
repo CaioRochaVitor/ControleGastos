@@ -24,12 +24,12 @@ namespace ControleGastos.Controllers
             }
         }
 
-        [HttpGet("{id:long}")] 
+        [HttpGet("{id:long}")]
         public async Task<ActionResult<PersonGetDTO>> GetById(long id)
         {
             try
             {
-                var person =  await _applicationPerson.GetPersonByIdAsync(id);
+                var person = await _applicationPerson.GetPersonByIdAsync(id);
                 return Ok(person);
             }
             catch (Exception ex)

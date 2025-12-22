@@ -6,7 +6,7 @@ namespace ControleGastos.Objects.DTO.Transaction
     {
         public string Description { get; set; }
         public decimal Value { get; set; }
-        public EnumFinality Finalidade { get; set; }
+        public EnumFinality Finality { get; set; }
         public long CategoryId { get; set; }
         public long PersonId { get; set; }
     }

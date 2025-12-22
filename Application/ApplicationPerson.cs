@@ -47,10 +47,10 @@ namespace ControleGastos.Application
         public async Task UpdatePersonAsync(PersonUpdateDTO person)
         {
             var entity = await _repositoryPerson.GetById(person.Id) ?? throw new Exception("Cadastrado não encontrado");
-            if (string.IsNullOrEmpty(person.Nome)) throw new Exception("Campo nome obrigatório.");
+            if (string.IsNullOrEmpty(person.Name)) throw new Exception("Campo nome obrigatório.");
             if (person.DateBirth == DateOnly.MinValue) throw new Exception("Campo data de nascimento obrigatório.");
 
-            entity.Name = person.Nome;
+            entity.Name = person.Name;
             entity.DateBirth = person.DateBirth;
             await _repositoryPerson.PutPerson(entity);
         }

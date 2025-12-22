@@ -28,6 +28,7 @@ builder.Services.AddDbContext<AppDbContext>(options => options.UseMySql(connecti
 builder.Services.AddScoped<IApplicationPerson, ApplicationPerson>();
 builder.Services.AddScoped<IApplicationCategory, ApplicationCategory>();
 builder.Services.AddScoped<IApplicationTransaction, ApplicationTransaction>();
+builder.Services.AddScoped<IApplicationReport, ApplicationReport>();
 #endregion Applications
 
 #region Repositories
